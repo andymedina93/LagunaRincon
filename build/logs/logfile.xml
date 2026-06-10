@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="RealizarReservaTest" file="C:\xampp3\htdocs\LagunaRincon\tests\unit\RealizarReservaTest.php" tests="5" assertions="5" errors="0" failures="0" skipped="0" time="0.007202">
+    <testcase name="testRR01DatosValidos" file="C:\xampp3\htdocs\LagunaRincon\tests\unit\RealizarReservaTest.php" line="7" class="RealizarReservaTest" classname="RealizarReservaTest" assertions="1" time="0.006362"/>
+    <testcase name="testRR02FechaReservaVacia" file="C:\xampp3\htdocs\LagunaRincon\tests\unit\RealizarReservaTest.php" line="12" class="RealizarReservaTest" classname="RealizarReservaTest" assertions="1" time="0.000166"/>
+    <testcase name="testRR03FechasInvalidas" file="C:\xampp3\htdocs\LagunaRincon\tests\unit\RealizarReservaTest.php" line="17" class="RealizarReservaTest" classname="RealizarReservaTest" assertions="1" time="0.000217"/>
+    <testcase name="testRR04FechaLlegadaVacia" file="C:\xampp3\htdocs\LagunaRincon\tests\unit\RealizarReservaTest.php" line="22" class="RealizarReservaTest" classname="RealizarReservaTest" assertions="1" time="0.000159"/>
+    <testcase name="testRR05FechaSalidaVacia" file="C:\xampp3\htdocs\LagunaRincon\tests\unit\RealizarReservaTest.php" line="27" class="RealizarReservaTest" classname="RealizarReservaTest" assertions="1" time="0.000298"/>
+  </testsuite>
+</testsuites>

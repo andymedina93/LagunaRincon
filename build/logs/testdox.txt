@@ -1,0 +1,7 @@
+Realizar Reserva
+ [x] R r 01 datos validos
+ [x] R r 02 fecha reserva vacia
+ [x] R r 03 fechas invalidas
+ [x] R r 04 fecha llegada vacia
+ [x] R r 05 fecha salida vacia
+

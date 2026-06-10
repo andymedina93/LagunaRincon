@@ -1,0 +1,202 @@
+.img-cabana {
+  height: 220px;
+  object-fit: cover;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  width: 100%; /* Asegura el ancho completo */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  /* La imagen la definimos directamente en la vista */
+}
+
+/* CAPA OSCURA */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Un poco más claro para que la imagen luzca más */
+  z-index: 1;
+}
+
+
+
+/* CONTENIDO */
+.hero > div {
+  position: relative;
+  z-index: 2;
+}
+
+/* TEXTOS */
+.hero h1 {
+  text-shadow: 3px 3px 10px rgba(0,0,0,0.9);
+  letter-spacing: 2px;
+}
+
+.hero p {
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+  font-size: 1.3rem;
+}
+
+/* BOTONES */
+.hero .btn {
+  border-radius: 12px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.hero .btn:hover {
+  transform: scale(1.05);
+}
+
+/* FORMULARIOS */
+.label-form {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #0a3440;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #198754;
+  box-shadow: 0 0 8px rgba(25, 135, 84, 0.3);
+}
+
+/* TARJETAS */
+.card {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Estilos personalizados para el menú Laguna Rincón */
+.contextual-navbar {
+  background-color: #1a1d20 !important; /* Un gris oscuro más elegante */
+  backdrop-filter: blur(10px); /* Efecto vidriado si usás transparencias */
+}
+
+/* Efecto hover suave en los enlaces del menú */
+.navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.75) !important;
+  transition: color 0.25s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #20c997 !important; /* Cambia a verde esmeralda al pasar el mouse */
+}
+
+/* Ajustes de botones redondeados */
+.rounded-pill {
+  border-radius: 50px !important;
+}
+
+/* ==========================================
+   NUEVOS ESTILOS PASTELES - SECCIONES ESTÁTICAS
+   ========================================== */
+
+/* Bloques contenedores con fondos pasteles suaves */
+.bg-pastel-green {
+  background-color: #e8f5e9 !important; /* Verde menta */
+  color: #2e7d32 !important;
+}
+
+.bg-pastel-blue {
+  background-color: #e3f2fd !important; /* Azul celeste */
+  color: #0d47a1 !important;
+}
+
+.bg-pastel-cream {
+  background-color: #fdfbf7 !important; /* Crema/Arena suave */
+  border-color: #f1ece4 !important;
+}
+
+.bg-pastel-yellow {
+  background-color: #fff9c4 !important; /* Amarillo pastel */
+  color: #e65100 !important;
+}
+
+/* Tarjetas de Pilares en Quiénes Somos */
+.card-pilar {
+  background-color: #ffffff;
+  border: 1px solid #f1ece4;
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-pilar:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(139, 168, 144, 0.15) !important;
+}
+
+.text-pastel-dark {
+  color: #3c483e;
+}
+
+/* Cuadros de información en Contacto */
+.info-item {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  border: 1px solid #f1f1f1;
+}
+
+/* Inputs enfocados al estilo pastel */
+.form-pastel .form-control {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background-color: #fafafa;
+  padding: 12px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.form-pastel .form-control:focus {
+  border-color: #a5d6a7; /* Verde esmeralda pastel */
+  background-color: #ffffff;
+  box-shadow: none;
+}
+
+/* Botón de envío pastel */
+.btn-pastel-submit {
+  background-color: #81c784;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  transition: background-color 0.2s;
+}
+
+.btn-pastel-submit:hover {
+  background-color: #66bb6a;
+  color: white;
+}
+/* ==========================================
+   FORZAR FONDO GENERAL PASTEL (REEMPLAZO FINAL)
+   ========================================== */
+body, 
+main,
+.wrapper,
+div[class*="container-fluid"] {
+    background-color: #fcf9f2 !important; /* Crema arena pastel */
+}
+
+/* Modificación de la tarjeta original para que resalte con fondo blanco puro */
+.card {
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #ffffff !important; /* Fuerza el blanco para contrastar con el fondo crema */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.04) !important; /* Sombra sutil premium */
+}
+
