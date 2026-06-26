@@ -38,8 +38,11 @@ $routes->post('reservar/confirmar', 'Reserva::confirmarReserva');
 $routes->post('reservar/guardar', 'Reserva::guardarReserva');
 $routes->get('mis-reservas', 'Reserva::misReservas');
 
-$routes->get('cancelar-reserva/(:num)', 'Reserva::cancelarReserva/$1');
+$routes->get('mis-reservas/cancelar/(:num)', 'Reserva::cancelarMiReserva/$1');
+
 $routes->post('cancelar-reserva-confirmar', 'Reserva::confirmarCancelacion');
+
+
 
 
 // ==========================================

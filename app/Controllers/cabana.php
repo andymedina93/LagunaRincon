@@ -9,43 +9,35 @@ class Cabana extends BaseController
 {
     // Método público: Cualquier visitante puede buscar cabañas
     public function consultarCabanas()
-    {
-        $model = new CabanaModel();
+{
+    $fechaEntrada = $this->request->getGet('fechaEntrada');
+    $fechaSalida  = $this->request->getGet('fechaSalida');
 
-        $fechaEntrada = $this->request->getGet('fechaEntrada');
-        $fechaSalida  = $this->request->getGet('fechaSalida');
+    $cabanas = [];
+    $busco = false;
 
-        $cabanas = [];
-        $busco = false;
+    if ($fechaEntrada && $fechaSalida) {
 
-        if ($fechaEntrada && $fechaSalida) {
-            $busco = true;
+        $busco = true;
 
-            $cabanas = $model
-                ->select('cabanas.*, capacidad.capacidad_nombre')
-                ->join(
-                    'capacidad',
-                    'capacidad.capacidad_id = cabanas.capacidad_id'
-                )
-                ->where("
-                    cabanas.cabana_id NOT IN (
-                        SELECT r.cabana_id
-                        FROM reservas r
-                        WHERE r.estado_id IN (1,3)
-                        AND (
-                            r.fecha_entrada <= '$fechaSalida'
-                            AND r.fecha_salida >= '$fechaEntrada'
-                        )
-                    )
-                ")
-                ->findAll();
-        }
+        $db = \Config\Database::connect();
 
-        return view('cabanas', [
-            'cabanas' => $cabanas,
-            'busco'   => $busco
-        ]);
+        $query = $db->query(
+            "CALL sp_consultar_cabanas(?, ?)",
+            [
+                $fechaEntrada,
+                $fechaSalida
+            ]
+        );
+
+        $cabanas = $query->getResultArray();
     }
+
+    return view('cabanas', [
+        'cabanas' => $cabanas,
+        'busco'   => $busco
+    ]);
+}
 
     // Método protegido: Solo administradores
     public function registrarCabana()
@@ -74,23 +66,33 @@ public function guardarCabana()
     $file = $this->request->getFile('imagen');
 
     if ($file->isValid() && !$file->hasMoved()) {
-        $newName = $file->getRandomName(); // Nombre aleatorio para no repetir
+        $newName = $file->getRandomName();
         $file->move('uploads', $newName);
+    } else {
+        $newName = 'default.jpg';
     }
 
-    $data = [
-        'nombre'       => $this->request->getPost('nombre'),
-        'descripcion'  => $this->request->getPost('descripcion'),
-        'precio'       => $this->request->getPost('precio'),
-        'capacidad_id' => $this->request->getPost('capacidad_id'),
-        'estado_id'    => $this->request->getPost('estado_id'),
-        'imagen'       => $newName ?? 'default.jpg'
-    ];
+    $nombre       = $this->request->getPost('nombre');
+    $descripcion  = $this->request->getPost('descripcion');
+    $precio       = $this->request->getPost('precio');
+    $capacidad_id = $this->request->getPost('capacidad_id');
 
-    $cabanaModel = new \App\Models\CabanaModel();
-    $cabanaModel->insert($data);
+    $db = \Config\Database::connect();
 
-    return redirect()->to(site_url('admin/gestionar_cabanas'))->with('mensaje', 'Cabaña registrada correctamente');
+    $db->query(
+        "CALL sp_registrar_cabana(?,?,?,?,?)",
+        [
+            $nombre,
+            $descripcion,
+            $precio,
+            $capacidad_id,
+            $newName
+        ]
+    );
+
+    return redirect()
+        ->to(site_url('admin/gestionar_cabanas'))
+        ->with('mensaje', 'Cabaña registrada correctamente');
 }
     // Método protegido: Solo administradores
     public function gestionarCabanas()
@@ -137,52 +139,78 @@ public function guardarCabana()
     }
 
     // Método protegido: Solo administradores
-    public function actualizarCabana($id)
-    {
-        if (!session()->get('usuario_id') || session()->get('tipoUsuario_id') != 1) {
-            return redirect()->to('login')->with('error', 'Acceso denegado. Debe ser administrador.');
-        }
-
-        $model = new CabanaModel();
-
-        $datos = [
-            'nombre'       => $this->request->getPost('nombre'),
-            'descripcion'  => $this->request->getPost('descripcion'),
-            'precio'       => $this->request->getPost('precio'),
-            'capacidad_id' => $this->request->getPost('capacidad_id')
-        ];
-
-        $imagen = $this->request->getFile('imagen');
-        if ($imagen && $imagen->isValid() && !$imagen->hasMoved()) {
-            $nombreImagen = $imagen->getRandomName();
-            $imagen->move('uploads/', $nombreImagen);
-            $datos['imagen'] = $nombreImagen;
-        }
-
-        $model->update($id, $datos);
-
-        return redirect()->to('admin/gestionar_cabanas')
-                         ->with('success_admin', 'Cabaña actualizada correctamente.');
+   public function actualizarCabana($id)
+{
+    if (!session()->get('usuario_id') || session()->get('tipoUsuario_id') != 1) {
+        return redirect()->to('login')
+            ->with('error', 'Acceso denegado. Debe ser administrador.');
     }
+
+    $datos = [
+        'nombre'       => $this->request->getPost('nombre'),
+        'descripcion'  => $this->request->getPost('descripcion'),
+        'precio'       => $this->request->getPost('precio'),
+        'capacidad_id' => $this->request->getPost('capacidad_id')
+    ];
+
+    $imagen = $this->request->getFile('imagen');
+
+    if ($imagen && $imagen->isValid() && !$imagen->hasMoved()) {
+        $nombreImagen = $imagen->getRandomName();
+        $imagen->move('uploads/', $nombreImagen);
+    }
+
+    $db = \Config\Database::connect();
+
+    $db->query(
+        "CALL sp_actualizar_cabana(?, ?, ?, ?, ?)",
+        [
+            $id,
+            $datos['nombre'],
+            $datos['descripcion'],
+            $datos['precio'],
+            $datos['capacidad_id']
+        ]
+    );
+
+    // Si se subió una imagen, la actualizamos aparte
+    if (isset($nombreImagen)) {
+        $db->table('cabanas')
+           ->where('cabana_id', $id)
+           ->update(['imagen' => $nombreImagen]);
+    }
+
+    return redirect()->to('admin/gestionar_cabanas')
+                     ->with('success_admin', 'Cabaña actualizada correctamente.');
+}
 
     // Método público: Cualquier visitante puede ver los detalles de una cabaña
     public function detallesCabana($id)
-    {
-        $cabanaModel = new CabanaModel();
-        $usuarioModel = new UsuarioModel();
+{
+    $usuarioModel = new UsuarioModel();
 
-        $cabana = $cabanaModel
-            ->select('cabanas.*, capacidad.capacidad_nombre')
-            ->join('capacidad', 'capacidad.capacidad_id = cabanas.capacidad_id')
-            ->find($id);
+    $db = \Config\Database::connect();
 
-        $usuario = $usuarioModel->find(session()->get('usuario_id'));
+    $query = $db->query(
+        "CALL sp_detalle_cabana(?)",
+        [$id]
+    );
 
-        return view('detallesCabana', [
-            'cabana'       => $cabana,
-            'usuario'      => $usuario,
-            'fechaEntrada' => $this->request->getGet('fechaEntrada'),
-            'fechaSalida'  => $this->request->getGet('fechaSalida')
-        ]);
-    }
+    $cabana = $query->getRowArray();
+
+    $usuario = $usuarioModel->find(session()->get('usuario_id'));
+
+    return view('detallesCabana', [
+        'cabana'       => $cabana,
+        'usuario'      => $usuario,
+        'fechaEntrada' => $this->request->getGet('fechaEntrada'),
+        'fechaSalida'  => $this->request->getGet('fechaSalida')
+    ]);
+}
+public function obtenerPrecio($cabana_id)
+{
+    $cabana = $this->find($cabana_id);
+
+    return $cabana ? $cabana['precio'] : 0;
+}
 }

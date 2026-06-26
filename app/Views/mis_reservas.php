@@ -81,10 +81,11 @@
                     </td>
 
                     <td>
-                        <a href="<?= site_url('cancelar-reserva/' . $r['reserva_id']) ?>" 
-                           class="btn btn-danger btn-sm">
-                           Cancelar
-                        </a>
+                        <a href="<?= site_url('mis-reservas/cancelar/' . $r['reserva_id']) ?>"
+   class="btn btn-danger btn-sm"
+   onclick="return confirm('¿Desea cancelar esta reserva?')">
+   Cancelar
+</a>
                     </td>
 
                 </tr>

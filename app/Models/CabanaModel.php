@@ -16,5 +16,11 @@ class CabanaModel extends Model
         'precio',
         'capacidad_id'
     ];
+    public function obtenerPrecio($cabana_id)
+{
+    $cabana = $this->find($cabana_id);
+
+    return $cabana ? $cabana['precio'] : 0;
+}
 }
 
